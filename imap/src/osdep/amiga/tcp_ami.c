@@ -196,8 +196,8 @@ TCPSTREAM *tcp_open (char *host,char *service,unsigned long port)
 int tcp_socket_open (struct sockaddr_in *sin,char *tmp,int *ctr,char *hst,
 		     unsigned long port)
 {
-  int i,ti,sock,flgs;
-  time_t now;
+  int i,sock,flgs;
+  time_t ti,now;
   struct protoent *pt = getprotobyname ("tcp");
   fd_set fds,efds;
   struct timeval tmo;

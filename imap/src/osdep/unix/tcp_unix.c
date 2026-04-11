@@ -244,9 +244,9 @@ TCPSTREAM *tcp_open (char *host,char *service,unsigned long port)
 int tcp_socket_open (int family,void *adr,size_t adrlen,unsigned short port,
 		     char *tmp,int *ctr,char *hst)
 {
-  int i,ti,sock,flgs;
+  int i,sock,flgs;
   size_t len;
-  time_t now;
+  time_t ti,now;
   fd_set rfds,wfds,efds;
   char buf[NI_MAXHOST];
   struct timeval tmo;
@@ -342,9 +342,9 @@ TCPSTREAM *tcp_aopen (NETMBX *mb,char *service,char *usrbuf)
   TCPSTREAM *stream = NIL;
   void *adr;
   char host[MAILTMPLEN],tmp[MAILTMPLEN],*path,*argv[MAXARGV+1],*r;
-  int i,ti,pipei[2],pipeo[2];
+  int i,pipei[2],pipeo[2];
   size_t len;
-  time_t now;
+  time_t ti,now;
   struct timeval tmo;
   fd_set fds,efds;
   blocknotify_t bn = (blocknotify_t) mail_parameters (NIL,GET_BLOCKNOTIFY,NIL);
